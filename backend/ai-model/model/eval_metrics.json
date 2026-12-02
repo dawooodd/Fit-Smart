@@ -1,10 +1,17 @@
 {
-  "val_accuracy": 0.87234,
-  "val_mae": 0.969267,
-  "val_loss": 0.662513,
-  "mvp_acc_pass": true,
-  "mvp_mae_pass": false,
+  "val_accuracy": 0.559557,
+  "val_top_3_accuracy": 0.666205,
+  "val_top_5_accuracy": 0.734072,
+  "val_f1_macro": 0.514099,
+  "val_mae": 0.009195,
+  "val_loss": 0.612278,
+  "ood_f1_score": 0.90991,
+  "foreign_holdout_rejection_rate": 0.923077,
+  "foreign_holdout_samples": 26,
+  "mvp_acc_pass": false,
+  "mvp_mae_pass": true,
   "epochs_trained": 30,
-  "n_classes": 24,
-  "architecture": "MobileNetV2 + ChannelAttention (SE) + FocalLoss"
+  "n_indonesian_classes": 100,
+  "n_classes": 101,
+  "architecture": "MobileNetV2 ([-1,1] Rescaled) + ChannelAttention (SE) + FocalLoss + 3-Layer OOD Guard"
 }

@@ -1,17 +1,11 @@
-# 📊 FitSmart - Nutrition Dataset
+# 📊 FitSmart — Dataset Nutrisi & 100 Kuliner Khas Nusantara
 
-Dataset ini (`nutrition.csv`) memuat informasi nutrisi dasar dari berbagai jenis makanan dan minuman yang digunakan oleh sistem AI FitSmart untuk kalkulasi kalori harian pengguna.
+Folder `data/` memuat dataset tabel gizi (`nutrition.csv`), manifest **100 label makanan khas Indonesia** (`dataset_100_manifest.json`), laporan kepatuhan `robots.txt` (`robots_audit_report.json`), serta seluruh *Jupyter Notebook* analitik dan rekayasa fitur FitSmart.
 
-## 📖 Data Dictionary
-
-| Nama Kolom     | Tipe Data | Deskripsi |
-|---------------|-----------|-----------|
-| `name`        | String    | Nama jenis makanan atau minuman. |
-| `calories`    | Float/Int | Jumlah energi atau kalori yang terkandung (dalam kkal). |
-| `proteins`    | Float     | Kandungan makronutrien protein (dalam gram). |
-| `fat`         | Float     | Kandungan makronutrien lemak total (dalam gram). |
-| `carbohydrate`| Float     | Kandungan makronutrien karbohidrat (dalam gram). |
-| `image`       | String    | Tautan URL atau *path* lokal menuju gambar referensi makanan tersebut (Opsional). |
-
----
-*Dataset ini dibersihkan dan diproses sebagai bagian dari tahap Data Wrangling proyek FitSmart.*
+## 📖 Berkas Utama
+- `nutrition.csv` — Database komposisi gizi per 100g (kalori, protein, lemak, karbohidrat) mencakup 1.420+ pangan Indonesia termasuk seluruh 100 label makanan khas Nusantara pada model AI.
+- `dataset_100_manifest.json` — Ringkasan 100 kelas makanan khas Indonesia + kelas penolak `bukan_makanan_nusantara`, jumlah sampel gambar, dan pemetaan makronutrisi.
+- `robots_audit_report.json` — Bukti audit kepatuhan `robots.txt` dan kebijakan *AI-training opt-out* pada setiap domain sumber gambar.
+- `Dataset_FitSmart.ipynb` — Pipeline kurasi dataset 100 label Nusantara & *Smart Matching* nutrisi.
+- `FitSmart_EDA.ipynb` — *Exploratory Data Analysis* & *Feature Engineering* (BMR, TDEE, *Nutrient Density Score*).
+- `ab_testing.ipynb` — Evaluasi statistik *Welch's Independent T-Test* untuk dampak rekomendasi FitSmart.

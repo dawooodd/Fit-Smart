@@ -1,0 +1,40 @@
+{
+  "user_agent": "FitSmartDatasetBot/1.0 (+mailto:muchammadnasich896@gmail.com)",
+  "hosts_checked": 15,
+  "host_statuses": {
+    "https://assets.dapurumami.com": "robots_200_parsed",
+    "https://awsimages.detik.net.id": "robots_404_allowed",
+    "https://commons.wikimedia.org": "robots_200_parsed",
+    "https://en.wikipedia.org": "robots_200_parsed",
+    "https://huggingface.co": "robots_200_parsed",
+    "https://i0.wp.com": "robots_404_allowed",
+    "https://id.wikipedia.org": "robots_200_parsed",
+    "https://resepkoki.id": "robots_200_parsed",
+    "https://thumb.wikimedia.org": "robots_200_parsed",
+    "https://upload.wikimedia.org": "robots_200_parsed",
+    "https://www.dapurumami.com": "robots_200_parsed",
+    "https://www.detik.com": "robots_200_parsed",
+    "https://www.kompas.com": "blocked_ai_optout_in_robots",
+    "https://www.sasa.co.id": "robots_200_parsed",
+    "https://www.themealdb.com": "robots_200_parsed"
+  },
+  "allowed_requests_by_host": {
+    "https://thumb.wikimedia.org": 596,
+    "https://i0.wp.com": 495,
+    "https://www.dapurumami.com": 440,
+    "https://assets.dapurumami.com": 437,
+    "https://resepkoki.id": 272,
+    "https://www.themealdb.com": 176,
+    "https://commons.wikimedia.org": 113,
+    "https://www.sasa.co.id": 84,
+    "https://id.wikipedia.org": 82,
+    "https://www.detik.com": 34,
+    "https://en.wikipedia.org": 33,
+    "https://upload.wikimedia.org": 21,
+    "https://awsimages.detik.net.id": 9,
+    "https://huggingface.co": 1
+  },
+  "blocked_requests_by_host": {
+    "https://www.kompas.com": 34
+  }
+}

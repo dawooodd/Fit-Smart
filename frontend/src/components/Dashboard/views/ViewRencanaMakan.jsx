@@ -2,45 +2,27 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { Apple, Trash2 } from 'lucide-react';
 import { api } from '../../../lib/api';
+import { nusantaraFoods } from '../../../data/nusantaraFoods';
 
 const today = new Date().toISOString().slice(0, 10);
 
 const input =
   'w-full px-4 py-3 rounded-xl border border-(--border-subtle) bg-(--bg-card) text-(--text-main) focus:outline-none focus:ring-2 focus:ring-green-500/30';
 
-const defaultFoods = [
-  { name: 'Ayam Goreng', category: 'protein', calories: 260, protein: 25, carbs: 8, fat: 16 },
-  { name: 'Ikan Goreng', category: 'protein', calories: 220, protein: 24, carbs: 5, fat: 12 },
-  { name: 'Mie Goreng', category: 'carbs', calories: 350, protein: 10, carbs: 50, fat: 14 },
-  { name: 'alpukat', category: 'buah', calories: 160, protein: 2, carbs: 9, fat: 15 },
-  { name: 'apel', category: 'buah', calories: 52, protein: 0.3, carbs: 14, fat: 0.2 },
-  { name: 'bakso', category: 'protein', calories: 180, protein: 12, carbs: 10, fat: 10 },
-  { name: 'bayam', category: 'sayur', calories: 23, protein: 2.9, carbs: 3.6, fat: 0.4 },
-  { name: 'bebek_betutu', category: 'protein', calories: 450, protein: 30, carbs: 8, fat: 32 },
-  { name: 'gado_gado', category: 'mixed', calories: 295, protein: 10, carbs: 24, fat: 18 },
-  { name: 'gudeg', category: 'mixed', calories: 320, protein: 8, carbs: 45, fat: 12 },
-  { name: 'jeruk', category: 'buah', calories: 47, protein: 0.9, carbs: 12, fat: 0.1 },
-  { name: 'kentang', category: 'carbs', calories: 77, protein: 2, carbs: 17, fat: 0.1 },
-  { name: 'mangga', category: 'buah', calories: 60, protein: 0.8, carbs: 15, fat: 0.4 },
-  { name: 'nasi_goreng', category: 'carbs', calories: 330, protein: 12, carbs: 45, fat: 12 },
-  { name: 'pempek', category: 'protein', calories: 280, protein: 11, carbs: 32, fat: 10 },
-  { name: 'pisang', category: 'buah', calories: 89, protein: 1.1, carbs: 23, fat: 0.3 },
-  { name: 'rawon', category: 'protein', calories: 288, protein: 20, carbs: 12, fat: 18 },
-  { name: 'rendang', category: 'protein', calories: 468, protein: 26, carbs: 10, fat: 35 },
-  { name: 'sate', category: 'protein', calories: 340, protein: 24, carbs: 10, fat: 22 },
-  { name: 'semangka', category: 'buah', calories: 30, protein: 0.6, carbs: 8, fat: 0.2 },
-  { name: 'soto', category: 'protein', calories: 180, protein: 15, carbs: 8, fat: 10 },
-  { name: 'tomat', category: 'sayur', calories: 18, protein: 0.9, carbs: 3.9, fat: 0.2 },
-  { name: 'ubi', category: 'carbs', calories: 86, protein: 1.6, carbs: 20, fat: 0.1 },
-  { name: 'wortel', category: 'sayur', calories: 41, protein: 0.9, carbs: 10, fat: 0.2 },
-];
+const defaultFoods = nusantaraFoods;
 
 function normalize(value) {
-  return String(value || '').toLowerCase().replace(/\s+/g, '_');
+  return String(value || '').toLowerCase().trim().replace(/[-\s]+/g, '_');
 }
 
 function findFoodByName(name, foods) {
-  return foods.find((item) => normalize(item.name) === normalize(name));
+  const key = normalize(name);
+  return foods.find(
+    (item) =>
+      normalize(item.name) === key ||
+      normalize(item.label) === key ||
+      normalize(item.displayName) === key,
+  );
 }
 
 function safeConfidence(value) {
@@ -210,7 +192,11 @@ export default function ViewRencanaMakan({ profile }) {
           }))
         : [];
 
-      const detectedFood = findFoodByName(predictedName, foods);
+      const isNonNusantara =
+        result?.aiResponse?.isNusantara === false ||
+        String(predictedName).toLowerCase().includes('bukan makanan khas nusantara');
+
+      const detectedFood = isNonNusantara ? null : findFoodByName(predictedName, foods);
 
       if (detectedFood) {
         setMealForm((value) => ({
@@ -221,15 +207,17 @@ export default function ViewRencanaMakan({ profile }) {
       }
 
       setAnalysis({
-        predicted_class: String(predictedName || 'Unknown'),
+        predicted_class: isNonNusantara ? 'Bukan Makanan Khas Nusantara' : String(predictedName || 'Unknown'),
         confidence_percent: confidence,
         top_predictions: topPredictions,
       });
 
       setMsg(
-        detectedFood
-          ? `AI mendeteksi ${detectedFood.name}.`
-          : `AI mendeteksi ${String(predictedName)}, tapi belum ada di database lokal.`
+        isNonNusantara
+          ? 'Foto terdeteksi Bukan Makanan Khas Nusantara. Silakan unggah foto kuliner khas Indonesia.'
+          : detectedFood
+            ? `AI mendeteksi ${detectedFood.name}.`
+            : `AI mendeteksi ${String(predictedName)}, tapi belum ada di database lokal.`
       );
     } catch (err) {
       console.error('AI DETECT ERROR:', err);

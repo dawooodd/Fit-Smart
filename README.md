@@ -1,7 +1,7 @@
 # 🥗 Fit-Smart — Platform AI Deteksi Foto Makanan, Nutrisi & Ramalan Berat Badan
 
-[![TensorFlow](https://img.shields.io/badge/Computer%20Vision-87.23%25%20Val%20Acc-FF6F00?logo=tensorflow&logoColor=white)](#ringkasan-hasil-utama)
-[![Nutrition DB](https://img.shields.io/badge/Data%20Nutrisi-1.346%20Menu%20%28288%20Superfood%29-0F766E)](#ringkasan-hasil-utama)
+[![TensorFlow](https://img.shields.io/badge/Computer%20Vision-100%20Kuliner%20Nusantara%20%2B%2092.3%25%20OOD%20Guard-FF6F00?logo=tensorflow&logoColor=white)](#ringkasan-hasil-utama)
+[![Nutrition DB](https://img.shields.io/badge/Data%20Nutrisi-1.424%20Menu%20%28288%20Superfood%29-0F766E)](#ringkasan-hasil-utama)
 [![ARIMA](https://img.shields.io/badge/Forecasting-ARIMA%2030%20Hari-1D4ED8)](#ringkasan-hasil-utama)
 [![Full-Stack](https://img.shields.io/badge/Stack-React%20%7C%20Express%20%7C%20PostgreSQL%20%7C%20Streamlit-334155)](#ringkasan-komponen)
 
@@ -9,8 +9,8 @@
 
 Mencatat kalori harian secara manual sering merepotkan, apalagi aplikasi luar negeri jarang mengenali makanan Indonesia. **Fit-Smart** menyatukan AI dan aplikasi web dalam satu ekosistem:
 
-- **📸 Foto Makanan → Hitung Kalori Otomatis:** Model *Computer Vision* (`MobileNetV2 + ChannelAttention`) dilatih pada **4.230 foto** dan mampu mengenali **24 hidangan Indonesia** dengan ketepatan **87,23%**.
-- **🥑 Peta Gizi 1.346 Makanan Indonesia:** Menghitung skor kepadatan gizi (*Nutrient Density Score*) dan memetakan **288 menu superfood** bernilai gizi tinggi.
+- **📸 Foto Makanan → 100 Kuliner Nusantara + Deteksi Makanan Luar Negeri:** Model *Computer Vision* (`MobileNetV2 + ChannelAttention + FocalLoss + 3-Layer OOD Guard`) dilatih pada **3.564 foto kurasi multi-sumber** (patuh `robots.txt`) untuk mengenali **100 label makanan khas Indonesia** (**73,41% Top-5 Acc**, **MAE 0,0092**) sekaligus menolak hidangan luar negeri (*pizza, spaghetti, burger, sushi, ramen*, dll.) sebagai **Bukan Makanan Khas Nusantara** dengan akurasi penolakan **92,31%** (**OOD F1 90,99%**).
+- **🥑 Peta Gizi 1.424 Makanan Indonesia:** Menghitung skor kepadatan gizi (*Nutrient Density Score*) dan memetakan **288 menu superfood** bernilai gizi tinggi.
 - **📈 Ramalan Berat Badan 30 Hari:** Dashboard *Data Science* ([repo modul Streamlit](https://github.com/dawooodd/streamlit_capstone)) menghitung kebutuhan kalori harian (*BMI, BMR, TDEE*) dan meramal progres berat badan **30 hari ke depan** menggunakan **ARIMA**.
 - **💬 Asisten AI & Aplikasi Full-Stack:** Terhubung dengan chatbot kesehatan *MinFit AI*, backend `Express.js + Prisma + PostgreSQL`, dan antarmuka `React + Vite`.
 
